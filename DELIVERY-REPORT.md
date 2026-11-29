@@ -20,6 +20,8 @@ The ZIP contains the full vanilla HTML / CSS / JavaScript ES-module application 
 - `SITE_URL` was regenerated to the capitalized Pages URL, so QR invitations point to `https://MOHAMEDDHAHRI77.github.io/md-labs-quiz/join.html?code=...`.
 - The lowercase hostname returned 404 from this network; the capitalized hostname is canonical.
 - Static route checks for the root, `index.html`, `host.html`, `join.html`, `play.html`, `results.html`, `js/config.generated.js`, and `js/lib/qr.js` returned HTTP 200.
+- Live browser check of `index.html`, `host.html`, `join.html`, `play.html`, and `results.html` showed the expected titles, “Supabase connected,” no local-development banner, no viewport overflow, and no console errors.
+- Live QR check produced payload `https://MOHAMEDDHAHRI77.github.io/md-labs-quiz/join.html?code=ABC123`.
 - Supabase migrations and Edge Functions are not yet applied.
 
 ## Live Room files
