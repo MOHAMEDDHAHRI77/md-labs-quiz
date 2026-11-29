@@ -1,0 +1,31 @@
+{
+  "name": "md-labs-quiz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MD LABS QUIZ — a real-time multiplayer quiz gaming platform built with HTML, CSS, vanilla JS ES modules and Supabase.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "env:write": "node scripts/write-env.mjs",
+    "supabase:login": "npx supabase@latest login",
+    "supabase:link": "npx supabase@latest link",
+    "supabase:push": "npx supabase@latest db push",
+    "supabase:functions": "npx supabase@latest functions deploy delete-account && npx supabase@latest functions deploy maintain-rooms",
+    "supabase:start": "npx supabase@latest start",
+    "supabase:stop": "npx supabase@latest stop",
+    "check": "node tests/syntax-check.mjs",
+    "test:qr": "node tests/qr.test.mjs",
+    "test": "node tests/syntax-check.mjs && node tests/qr.test.mjs && node tests/unit.test.mjs"
+  },
+  "keywords": [
+    "quiz",
+    "multiplayer",
+    "supabase",
+    "vanilla-js"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.0"
+  }
+}

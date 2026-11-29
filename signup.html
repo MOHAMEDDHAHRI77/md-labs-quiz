@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create account — MD LABS QUIZ</title>
+  <meta name="description" content="Create a free MD LABS QUIZ account to build quizzes and host real-time multiplayer rooms." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <script>
+    try {
+      var pref = localStorage.getItem('mdlabs:theme') || 'system';
+      var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" class="auth-main">
+    <div class="container auth-shell">
+      <aside class="auth-aside">
+        <span class="eyebrow">Free to start</span>
+        <h1>Build something people want to play.</h1>
+        <p>Your account unlocks the builder, live hosting, team modes and the full analytics view — no credit card, no setup call.</p>
+        <div class="auth-features">
+          <div class="auth-feature"><span class="auth-feature-icon" data-icon="edit"></span><div><strong>Four question types</strong><span>Choice, true/false, short answer and image rounds.</span></div></div>
+          <div class="auth-feature"><span class="auth-feature-icon" data-icon="users"></span><div><strong>Teams or solo</strong><span>Auto-balanced colour teams with a live team board.</span></div></div>
+          <div class="auth-feature"><span class="auth-feature-icon" data-icon="download"></span><div><strong>Downloadable QR</strong><span>Print the invitation or drop it into a slide.</span></div></div>
+        </div>
+        <div class="auth-demo-box" data-local-only>
+          <strong><span data-icon="info" data-icon-size="13"></span> Local development mode</strong>
+          <p style="margin:0;color:rgba(255,255,255,.8);font-size:.76rem;line-height:1.5">In this mode verification emails appear as one-click development links. Connect Supabase in <a href="setup.html" style="color:#fde68a;text-decoration:underline">setup</a> to send real emails.</p>
+        </div>
+      </aside>
+
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <h2>Create your account</h2>
+          <p>It takes less than a minute.</p>
+        </div>
+        <div id="signup-alert"></div>
+        <form class="auth-form" id="signup-form" novalidate>
+          <div class="field">
+            <label class="field-label" for="signup-name">Display name</label>
+            <input class="input" id="signup-name" name="displayName" autocomplete="nickname" maxlength="40" required placeholder="e.g. Quiz Captain" />
+            <span class="hint">2–40 characters. This is what players see.</span>
+          </div>
+          <div class="field">
+            <label class="field-label" for="signup-email">Email address</label>
+            <input class="input" id="signup-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="signup-password">Password</label>
+            <div class="password-field">
+              <input class="input" id="signup-password" name="password" type="password" autocomplete="new-password" required placeholder="At least 8 characters" />
+              <button class="password-toggle" type="button" data-toggle-password aria-label="Show password" data-icon="eye"></button>
+            </div>
+            <div class="password-strength" id="password-strength" aria-live="polite">
+              <div class="password-strength-bars"><i></i><i></i><i></i><i></i></div>
+              <span>Use 8+ characters with a number and a capital letter.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="signup-confirm">Confirm password</label>
+            <input class="input" id="signup-confirm" name="confirm" type="password" autocomplete="new-password" required placeholder="Type it again" />
+          </div>
+          <label class="switch"><input type="checkbox" id="signup-terms" required /><span class="switch-track"></span><span class="switch-label">I understand my quizzes are public when published</span></label>
+          <button class="btn btn-primary auth-submit" type="submit" id="signup-submit">Create account</button>
+        </form>
+        <p class="auth-alt">Already have an account? <a href="login.html">Sign in</a></p>
+        <p class="auth-footnote">We only ask for a display name and email. No marketing lists, no hidden steps.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="js/pages/signup.js"></script>
+</body>
+</html>

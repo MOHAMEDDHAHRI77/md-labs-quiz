@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found — MD LABS QUIZ</title>
+  <meta name="description" content="This page could not be found on MD LABS QUIZ." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script>
+    try {
+      var pref = localStorage.getItem('mdlabs:theme') || 'system';
+      var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    } catch (e) {}
+  </script>
+  <style>
+    .nf-shell { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
+    .nf-head { padding: 20px 0; }
+    .nf-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--text-strong); }
+    .nf-brand span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--primary); color: #fff; }
+    .nf-main { display: grid; place-items: center; padding: 40px 0 60px; }
+    .nf-card { max-width: 620px; text-align: center; }
+    .nf-code { font-family: var(--font-display); font-size: clamp(4rem, 16vw, 8rem); line-height: 0.9; font-weight: 800; letter-spacing: -0.06em; background: linear-gradient(120deg, var(--blue-600), var(--teal-500) 60%, var(--orange-500)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nf-card h1 { font-size: clamp(1.4rem, 3.4vw, 2rem); margin: 10px 0 8px; }
+    .nf-card p { color: var(--text-muted); margin-bottom: 22px; }
+    .nf-foot { padding: 18px 0; text-align: center; color: var(--text-faint); font-size: 0.76rem; }
+  </style>
+</head>
+<body>
+  <div class="nf-shell">
+    <header class="nf-head">
+      <div class="container">
+        <a class="nf-brand" href="index.html" aria-label="MD LABS QUIZ home">
+          <span>ML</span> MD LABS <b style="color:var(--primary)">QUIZ</b>
+        </a>
+      </div>
+    </header>
+    <main class="nf-main">
+      <div class="container">
+        <div class="nf-card">
+          <div class="nf-code">404</div>
+          <h1>That page is off the scoreboard</h1>
+          <p>The link may be old, mistyped, or the quiz or room it pointed to has been removed. Try one of these instead.</p>
+          <div class="flex gap-2 justify-center flex-wrap">
+            <a class="btn btn-primary" href="index.html">Go home</a>
+            <a class="btn btn-outline" href="explore.html">Explore quizzes</a>
+            <a class="btn btn-ghost" href="join.html">Join a room</a>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="nf-foot">MD LABS QUIZ · PLAY · LEARN · WIN</footer>
+  </div>
+</body>
+</html>

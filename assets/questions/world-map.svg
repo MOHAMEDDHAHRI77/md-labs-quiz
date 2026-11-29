@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-label="Stylised world map with one continent highlighted">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f2ff"/><stop offset="1" stop-color="#ece6ff"/>
+    </linearGradient>
+    <pattern id="wave" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M0 17c8-8 18-8 26 0" fill="none" stroke="#d9cdff" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="460" fill="url(#sea)"/>
+  <rect width="800" height="460" fill="url(#wave)" opacity=".7"/>
+  <g fill="#bda9ff" stroke="#5ba1fa" stroke-width="2">
+    <path d="M120 100c30-24 78-26 102-4 16 16 6 40-14 46-18 6-22 34-46 38-26 4-48-12-56-34-8-22-4-32 14-46Z"/>
+    <path d="M196 212c20 8 24 34 12 58-10 22-30 58-48 60-16 2-18-24-14-48 4-26 26-78 50-70Z"/>
+    <path d="M362 96c22-12 54-8 68 10 10 14 0 32-18 36-20 4-30 18-48 14-20-4-24-48-2-60Z"/>
+    <path d="M382 196c18-8 38 4 40 26 2 22-12 58-28 72-14 12-26-4-28-28-2-26 0-62 16-70Z"/>
+    <path d="M540 92c28-14 76-8 94 14 12 16 4 38-18 42-20 4-32 20-54 22-26 2-42-14-44-36-2-18 4-32 22-42Z"/>
+    <path d="M560 226c24-6 46 10 42 32-4 20-26 24-44 18-18-6-30-24-22-36 6-8 14-12 24-14Z"/>
+    <path d="M664 300c18-6 36 6 36 24s-18 32-36 26c-16-6-20-44 0-50Z"/>
+  </g>
+  <g fill="#ffb43d" stroke="#a87200" stroke-width="2.5">
+    <path d="M540 92c28-14 76-8 94 14 12 16 4 38-18 42-20 4-32 20-54 22-26 2-42-14-44-36-2-18 4-32 22-42Z"/>
+    <path d="M560 226c24-6 46 10 42 32-4 20-26 24-44 18-18-6-30-24-22-36 6-8 14-12 24-14Z"/>
+    <path d="M664 300c18-6 36 6 36 24s-18 32-36 26c-16-6-20-44 0-50Z"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#62647f">
+    <text x="40" y="426" font-size="16" font-weight="700">HIGHLIGHTED CONTINENT</text>
+    <text x="760" y="426" text-anchor="end" font-size="14" font-weight="600">MD LABS QUIZ · GEOGRAPHY</text>
+  </g>
+</svg>

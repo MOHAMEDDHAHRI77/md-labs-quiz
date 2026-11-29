@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-label="JavaScript code snippet in a dark editor">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171831"/><stop offset="1" stop-color="#221d47"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="460" fill="url(#bg)"/>
+  <rect x="60" y="48" width="680" height="364" rx="18" fill="#14122b" stroke="#383263" stroke-width="2"/>
+  <rect x="60" y="48" width="680" height="46" rx="18" fill="#1d1a38"/>
+  <rect x="60" y="76" width="680" height="18" fill="#1d1a38"/>
+  <g fill="#ff919a"><circle cx="90" cy="71" r="6"/><circle cx="112" cy="71" r="6" fill="#ffc857"/><circle cx="134" cy="71" r="6" fill="#57d98a"/></g>
+  <text x="700" y="77" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#70718d">snippet.js</text>
+  <g font-family="Consolas, monospace" font-size="21">
+    <text x="96" y="148" fill="#62647f">1</text>
+    <text x="136" y="148" fill="#c084fc">const</text><text x="216" y="148" fill="#f5f2ff">mystery</text><text x="318" y="148" fill="#f5f2ff">=</text><text x="348" y="148" fill="#ffc857">null</text><text x="402" y="148" fill="#f5f2ff">;</text>
+    <text x="96" y="196" fill="#62647f">2</text>
+    <text x="136" y="196" fill="#f5f2ff">console</text><text x="240" y="196" fill="#f5f2ff">.</text><text x="258" y="196" fill="#8ee0b1">log</text><text x="300" y="196" fill="#f5f2ff">(</text>
+    <text x="96" y="244" fill="#62647f">3</text>
+    <text x="170" y="244" fill="#8ee0b1">typeof</text><text x="262" y="244" fill="#f5f2ff">mystery</text>
+    <text x="96" y="292" fill="#62647f">4</text>
+    <text x="136" y="292" fill="#f5f2ff">);</text>
+    <text x="96" y="340" fill="#62647f">5</text>
+    <text x="136" y="340" fill="#70718d">// what appears in the console?</text>
+  </g>
+  <rect x="136" y="366" width="292" height="1.5" fill="#383263"/>
+  <text x="700" y="390" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#70718d">CONSOLE OUTPUT →</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="60" y="442" fill="#bda9ff" font-size="14" font-weight="700">MD LABS QUIZ · JAVASCRIPT</text>
+  </g>
+</svg>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Join a live quiz — MD LABS QUIZ</title>
+  <meta name="description" content="Join a live MD LABS QUIZ room with a room code or by scanning the host's QR invitation." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <script>
+    try {
+      var pref = localStorage.getItem('mdlabs:theme') || 'system';
+      var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" class="join-main">
+    <div class="container join-wrap">
+      <section class="join-card" aria-labelledby="join-title">
+        <div class="join-card-head">
+          <span class="join-icon" data-icon="play" data-icon-size="30"></span>
+          <h1 id="join-title">Join a live quiz</h1>
+          <p class="text-muted text-sm">Enter the room code from the host screen, or scan the host's QR code.</p>
+        </div>
+
+        <div id="join-alert" aria-live="polite"></div>
+
+        <form class="join-form" id="join-form" novalidate>
+          <div class="field">
+            <label class="field-label" for="join-code">Room code</label>
+            <input
+              class="input join-code-input"
+              id="join-code"
+              name="code"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              maxlength="8"
+              placeholder="ABC123"
+              aria-describedby="join-code-help"
+            />
+            <span class="field-help" id="join-code-help">Six characters, for example <b>K7M2QP</b>. The code is not case-sensitive.</span>
+          </div>
+
+          <div id="join-preview" aria-live="polite"></div>
+
+          <div class="field">
+            <label class="field-label" for="join-name">Your display name</label>
+            <input
+              class="input"
+              id="join-name"
+              name="name"
+              type="text"
+              autocomplete="nickname"
+              maxlength="24"
+              minlength="2"
+              placeholder="How should we call you?"
+            />
+            <span class="field-help">2–24 characters. Shown on the lobby, scoreboard and results.</span>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-lg" type="submit" id="join-submit">
+            <span data-icon="play" data-icon-size="18"></span> Join game
+          </button>
+        </form>
+
+        <p class="join-note">
+          No account needed to play. Signing in links your results to your profile and lets you host your own rooms.
+        </p>
+      </section>
+
+      <aside class="join-aside" aria-label="How joining works">
+        <div class="join-step-card">
+          <span class="js-num">1</span>
+          <div>
+            <strong>Get the room code</strong>
+            <p>The host screen shows a short code and a QR invitation. Scan the QR with your phone camera to open this page with the code filled in.</p>
+          </div>
+        </div>
+        <div class="join-step-card">
+          <span class="js-num">2</span>
+          <div>
+            <strong>Pick a name</strong>
+            <p>Your name appears on the live leaderboard. Use the same name if you rejoin — your score is restored automatically.</p>
+          </div>
+        </div>
+        <div class="join-step-card">
+          <span class="js-num">3</span>
+          <div>
+            <strong>Play in real time</strong>
+            <p>Answer on your own device. Faster correct answers earn more points, and every result is stored in the session report.</p>
+          </div>
+        </div>
+
+        <div class="join-recent" id="join-recent" hidden>
+          <h3>Recent rooms on this device</h3>
+          <div class="join-recent-list" id="join-recent-list"></div>
+        </div>
+
+        <div class="join-step-card" style="border-style:dashed;background:var(--surface-2)">
+          <span class="js-num" style="background:var(--yellow-100);color:#a16207">?</span>
+          <div>
+            <strong>Hosting instead?</strong>
+            <p>Create a room from any published quiz and share the code or QR. <a href="host.html">Open the host screen</a>.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="js/pages/join.js"></script>
+</body>
+</html>

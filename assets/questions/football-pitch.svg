@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-label="Top view football pitch with the penalty area shaded">
+  <defs>
+    <linearGradient id="grass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#178a4a"/><stop offset="1" stop-color="#28c76f"/>
+    </linearGradient>
+    <pattern id="stripes" width="80" height="460" patternUnits="userSpaceOnUse">
+      <rect width="40" height="460" fill="#ffffff" opacity=".05"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="460" fill="url(#grass)"/>
+  <rect width="800" height="460" fill="url(#stripes)"/>
+  <rect x="50" y="46" width="700" height="368" rx="6" fill="none" stroke="#e4f8ec" stroke-opacity=".7" stroke-width="3"/>
+  <path d="M400 46v368" stroke="#e4f8ec" stroke-opacity=".7" stroke-width="3"/>
+  <circle cx="400" cy="230" r="62" fill="none" stroke="#e4f8ec" stroke-opacity=".7" stroke-width="3"/>
+  <circle cx="400" cy="230" r="4" fill="#e4f8ec" fill-opacity=".8"/>
+  <rect x="50" y="132" width="112" height="196" fill="none" stroke="#e4f8ec" stroke-opacity=".7" stroke-width="3"/>
+  <rect x="638" y="132" width="112" height="196" fill="none" stroke="#e4f8ec" stroke-opacity=".7" stroke-width="3"/>
+  <rect x="50" y="176" width="40" height="108" fill="none" stroke="#e4f8ec" stroke-opacity=".7" stroke-width="3"/>
+  <rect x="710" y="176" width="40" height="108" fill="none" stroke="#e4f8ec" stroke-opacity=".7" stroke-width="3"/>
+  <rect x="50" y="132" width="112" height="196" fill="#ffc857" opacity=".55"/>
+  <rect x="50" y="132" width="112" height="196" fill="none" stroke="#ffc857" stroke-width="5"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="400" y="440" text-anchor="middle" fill="#e4f8ec" font-size="14" font-weight="700">WHICH AREA IS HIGHLIGHTED?</text>
+    <text x="62" y="86" fill="#e4f8ec" font-size="13" font-weight="700">FOOTBALL LAWS · MD LABS</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="World geography cover">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5a38de"/><stop offset="0.55" stop-color="#6c4cf1"/><stop offset="1" stop-color="#28c76f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.15" r="0.7">
+      <stop offset="0" stop-color="#ffc857" stop-opacity=".55"/><stop offset="1" stop-color="#ffc857" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#g)"/>
+  <rect width="640" height="400" fill="url(#glow)"/>
+  <g fill="none" stroke="#d9cdff" stroke-opacity=".28" stroke-width="1.5">
+    <circle cx="470" cy="210" r="150"/><circle cx="470" cy="210" r="110"/><circle cx="470" cy="210" r="70"/>
+    <ellipse cx="470" cy="210" rx="150" ry="55"/><ellipse cx="470" cy="210" rx="150" ry="100"/>
+    <path d="M320 210h300M470 60v300"/>
+  </g>
+  <g fill="#f8fafc" opacity=".92">
+    <path d="M80 120c28-18 60-12 78 4 12 11 6 28-8 34-16 7-24 24-40 22-18-2-24-18-36-28-10-9-8-22 6-32Z" opacity=".18"/>
+  </g>
+  <g fill="#ffffff" opacity=".9">
+    <circle cx="92" cy="286" r="5"/><circle cx="120" cy="286" r="5"/><circle cx="148" cy="286" r="5"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="56" y="76" fill="#d9cdff" font-size="14" font-weight="700" letter-spacing="5">GEOGRAPHY</text>
+    <text x="56" y="122" fill="#ffffff" font-size="40" font-weight="800">World</text>
+    <text x="56" y="168" fill="#ffffff" font-size="40" font-weight="800">Geography</text>
+    <text x="56" y="200" fill="#ffc857" font-size="40" font-weight="800">Sprint</text>
+    <text x="56" y="326" fill="#ece6ff" font-size="14" font-weight="600">6 rounds · capitals · continents · oceans</text>
+  </g>
+  <g transform="translate(508 76) rotate(12)">
+    <circle r="26" fill="#ffc857"/><path d="M0-16 6-4l13 2-9 9 2 13L0 14l-12 6 2-13-9-9 13-2Z" fill="#5a38de"/>
+  </g>
+</svg>

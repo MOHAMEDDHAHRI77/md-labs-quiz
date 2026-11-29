@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Amara Okafor avatar">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb43d"/><stop offset="1" stop-color="#ffc857"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="100" fill="url(#bg)"/>
+  <circle cx="42" cy="46" r="24" fill="#28c76f" opacity=".85"/>
+  <path d="M46 192c4-40 26-62 54-62s50 22 54 62" fill="#2b1b6e"/>
+  <circle cx="100" cy="88" r="38" fill="#8d5524"/>
+  <path d="M62 84c0-30 18-46 38-46s38 16 38 46c0-8-10-16-18-18-8 8-34 10-46 4-4 4-10 8-12 14Z" fill="#2b1b6e"/>
+  <path d="M64 76c14 2 26 0 36-6 10 8 24 12 36 10" fill="none" stroke="#ffc857" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="86" cy="92" r="3.4" fill="#2b1b6e"/><circle cx="114" cy="92" r="3.4" fill="#2b1b6e"/>
+  <path d="M90 108c6 5 14 5 20 0" fill="none" stroke="#2b1b6e" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="62" cy="102" r="5" fill="#ffc857"/><circle cx="138" cy="102" r="5" fill="#ffc857"/>
+</svg>

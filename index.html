@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MD LABS QUIZ — Live multiplayer quizzes that feel like a game show</title>
+  <meta name="description" content="Create, host and play real-time multiplayer quizzes. QR-code joining, team battles, live leaderboards, server-side scoring and deep analytics — built by MD LABS." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <script>
+    try {
+      var pref = localStorage.getItem('mdlabs:theme') || 'system';
+      var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orb orb-a"></span>
+        <span class="orb orb-b"></span>
+        <span class="orb orb-c"></span>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="live-dots" aria-hidden="true"><i></i><i></i><i></i></span> Real-time multiplayer quizzes</span>
+          <h1 class="hero-title">Turn any topic into a <span class="text-gradient">live game show</span>.</h1>
+          <p class="hero-lead">
+            Build a quiz in minutes, share one code or QR scan, and watch every player answer in real time.
+            Speed-based scoring, team battles, instant leaderboards and honest analytics — all in one bright arena.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="builder.html">Create a quiz</a>
+            <a class="btn btn-outline btn-lg" href="join.html">Join with a code</a>
+          </div>
+          <div class="hero-trust" id="hero-trust" aria-label="Platform statistics">
+            <div class="hero-trust-item"><span class="hero-trust-icon" data-icon="layers"></span><div><strong data-count="quizzes">—</strong><span>Published quizzes</span></div></div>
+            <div class="hero-trust-item"><span class="hero-trust-icon" data-icon="target"></span><div><strong data-count="questions">—</strong><span>Questions ready</span></div></div>
+            <div class="hero-trust-item"><span class="hero-trust-icon" data-icon="users"></span><div><strong data-count="players">—</strong><span>Creators on board</span></div></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="float-chip chip-1" aria-hidden="true">
+            <span class="fc-icon">⚡</span>
+            <div><strong>Speed bonus</strong><small>Faster answers score more</small></div>
+          </div>
+          <div class="float-chip chip-2" aria-hidden="true">
+            <span class="fc-icon">🏆</span>
+            <div><strong>Live leaderboard</strong><small>Updates after every question</small></div>
+          </div>
+          <div class="float-chip chip-3" aria-hidden="true">
+            <span class="fc-icon">📱</span>
+            <div><strong>Scan to join</strong><small>No app install needed</small></div>
+          </div>
+          <div class="mini-game card" id="mini-game" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-band" aria-label="Live platform totals">
+      <div class="container">
+        <div class="stats-band-inner" id="home-stats"></div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="home-section-head">
+          <div class="section-head left">
+            <span class="eyebrow yellow">Featured quizzes</span>
+            <h2>Ready to play right now</h2>
+            <p>These are real quizzes from the MD LABS library. Open one to practise solo or host it live for your group.</p>
+          </div>
+          <a class="btn btn-outline" href="explore.html">Explore all quizzes</a>
+        </div>
+        <div class="quiz-grid" id="featured-grid" aria-live="polite"></div>
+        <div class="load-more-wrap">
+          <a class="btn btn-ghost" href="explore.html">Browse the full library →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Everything you need</span>
+          <h2>Built like a game, backed like a platform</h2>
+          <p>No plugins, no page reloads, no spreadsheet scoring. Every round is driven by a real game engine.</p>
+        </div>
+        <div class="feature-grid" id="feature-grid"></div>
+      </div>
+    </section>
+
+    <section class="section how-wrap" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow teal">How it works</span>
+          <h2>From blank page to live room in three steps</h2>
+          <p>Create, share, play. The host screen runs the show while players use their own phones.</p>
+        </div>
+        <div class="steps" id="how-steps"></div>
+      </div>
+    </section>
+
+    <section class="section multiplayer" id="multiplayer">
+      <div class="container multiplayer-split">
+        <div class="multiplayer-copy">
+          <span class="eyebrow teal">Multiplayer that actually connects</span>
+          <h2>One code. Every device. Same question, same second.</h2>
+          <p>
+            The host opens a room, the screen shows a scannable QR code, and players land in the lobby with one tap.
+            Questions open and close on a server clock, answers are scored on arrival, and leaderboards update for everyone.
+          </p>
+          <ul class="multiplayer-list">
+            <li><span class="ml-check" data-icon="check"></span><div><strong>Real QR invitations</strong><span>Download the PNG or copy the link — the code is filled in automatically.</span></div></li>
+            <li><span class="ml-check" data-icon="check"></span><div><strong>Server-side timing &amp; scoring</strong><span>Late answers are rejected; speed bonuses are calculated away from the browser.</span></div></li>
+            <li><span class="ml-check" data-icon="check"></span><div><strong>Teams or solo</strong><span>Auto-balance players into colour teams, or run a straight individual battle.</span></div></li>
+            <li><span class="ml-check" data-icon="check"></span><div><strong>Host controls</strong><span>Pause, skip, close a question early, remove a player or end the game cleanly.</span></div></li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="host.html">Host a quiz</a>
+            <a class="btn btn-outline" href="join.html">Try joining</a>
+          </div>
+        </div>
+        <div class="multiplayer-visual">
+          <div class="qr-showcase">
+            <h3>Scan to open the join screen</h3>
+            <p>Point a phone camera at the code</p>
+            <div class="qr-frame" id="home-qr" aria-label="QR code linking to the join page"></div>
+            <span class="room-code-inline"><span data-icon="qr"></span> JOIN A LIVE ROOM</span>
+          </div>
+          <div class="phone-mock" aria-hidden="true">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="ps-line"></div>
+              <div class="ps-line short"></div>
+              <div class="ps-answer"><i></i><b></b></div>
+              <div class="ps-answer correct"><i></i><b></b></div>
+              <div class="ps-answer"><i></i><b></b></div>
+              <div class="ps-answer"><i></i><b></b></div>
+              <div class="phone-score"><span>Score 2,480</span><span>Q3 / 8</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="create">
+      <div class="container creation-split">
+        <div class="creation-copy">
+          <span class="eyebrow orange">Quiz builder</span>
+          <h2>A builder that keeps up with your ideas</h2>
+          <p>
+            Mix multiple-choice, true/false, short-answer and image questions in one quiz.
+            Set the clock and points per question, reorder rounds, keep a private draft, then publish when it feels right.
+          </p>
+          <div class="creation-tags">
+            <span class="badge badge-yellow">Multiple choice</span>
+            <span class="badge badge-teal">True / false</span>
+            <span class="badge badge-orange">Short answer</span>
+            <span class="badge badge-neutral">Image rounds</span>
+            <span class="badge badge-live">Live preview</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="builder.html">Open the builder</a>
+            <a class="btn btn-ghost" href="dashboard.html">See your dashboard</a>
+          </div>
+        </div>
+        <div class="editor-mock" aria-hidden="true">
+          <div class="em-bar"><span class="em-dot"></span><span class="em-dot"></span><span class="em-dot"></span><span class="em-title">Untitled quiz · draft</span></div>
+          <div class="em-body">
+            <div class="em-side">
+              <div class="em-qitem active"><i></i><b></b></div>
+              <div class="em-qitem"><i></i><b></b></div>
+              <div class="em-qitem"><i></i><b></b></div>
+              <div class="em-qitem"><i></i><b></b></div>
+              <div class="em-qitem"><i></i><b></b></div>
+            </div>
+            <div class="em-main">
+              <div class="em-field"><span>Question 1 · multiple choice</span><div class="em-input">Which planet has the most moons?</div></div>
+              <div class="em-options">
+                <div class="em-option"><i></i><b></b></div>
+                <div class="em-option correct"><i></i><b></b></div>
+                <div class="em-option"><i></i><b></b></div>
+                <div class="em-option"><i></i><b></b></div>
+              </div>
+              <div class="em-field" style="margin-top:12px"><span>Time limit · points</span><div class="em-input">20 seconds · 1,000 points</div></div>
+              <div class="em-save"><span class="ghost">Save draft</span><span class="solid">Publish</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" id="categories">
+      <div class="container">
+        <div class="home-section-head">
+          <div class="section-head left">
+            <span class="eyebrow">Pick a lane</span>
+            <h2>Browse by category</h2>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="explore.html">See everything →</a>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <span class="eyebrow yellow">Your next game night starts here</span>
+            <h2>Make the room go quiet, then loud.</h2>
+            <p>Create an account, build your first quiz and host a live round in under five minutes.</p>
+          </div>
+          <div class="hero-actions" style="margin:0">
+            <a class="btn btn-yellow btn-lg" href="signup.html">Create free account</a>
+            <a class="btn btn-outline btn-lg" href="login.html">Sign in</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="js/pages/index.js"></script>
+</body>
+</html>

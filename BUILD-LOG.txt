@@ -1,0 +1,500 @@
+MD LABS QUIZ — BUILD LOG
+=======================
+Step-by-step record of what was built, tested and delivered.
+
+Project folder: md-labs-quiz
+Stack: HTML5, CSS3, vanilla JavaScript ES Modules, Supabase (Auth / Postgres /
+Realtime / Storage) and two Edge Functions. No React, Vue, Angular, Tailwind,
+PHP or MySQL.
+
+Legend:
+  [DONE]     completed and present in the project
+  [TESTED]   exercised in a real browser or with automated tests
+  [LIMIT]    honest limitation of this build environment
+
+
+1. STARTING POINT AND GROUND RULES
+----------------------------------
+1.1 Created the project in a new folder so existing projects (md-labs-chess,
+    tunivision) were not touched.
+1.2 Locked the original MD LABS identity to the requested purple-led palette
+      (later refreshed across all pages; see section 18):
+      Primary purple #6C4CF1
+      Deep purple   #4930C8
+      Bright blue   #3988F7
+      Background    #F7F7FC
+      Dark text     #20213A
+      Success green #28C76F
+      Error coral   #FF5B68
+      Accent yellow #FFC857
+      White         #FFFFFF
+1.3 Decided that every feature must work without credentials, so the app has
+    two clearly labelled backends:
+      - Local Development Mode (default): localStorage + BroadcastChannel,
+        seeded demo content, PBKDF2-hashed passwords, same-browser multiplayer
+        across tabs. This is fully functional and labelled in the UI.
+      - Supabase Mode: selected automatically when valid public Supabase
+        credentials are supplied.
+1.4 Decided not to invent testimonials or fake statistics. All visible numbers
+    are computed from real records. Empty states are honest.
+
+2. PROJECT SCAFFOLDING
+----------------------
+2.1 Created package.json with scripts: dev, start, env:write, check, test:qr,
+    test.
+2.2 Created a zero-dependency static server, server.mjs, that serves the app
+    on http://127.0.0.1:5173 and falls back to 404.html for missing paths.
+2.3 Created .gitignore and .env.example.
+2.4 Created js/config.js with mode detection, SITE_URL handling, QR invitation
+    URL helper and public config only.
+2.5 Added js/config.generated.js (empty by default) and scripts/write-env.mjs.
+    Running `npm run env:write` turns .env into public browser config without
+    ever copying the service-role key.
+
+3. DESIGN SYSTEM AND LAYOUT
+---------------------------
+3.1 css/tokens.css: full light + purple-toned dark token sets, spacing, radii,
+    shadows, typography, animations and legacy colour aliases.
+3.2 css/base.css: reset, typography, focus rings, reduced-motion handling,
+    form primitives.
+3.3 css/layout.css: header, navigation, footer, containers, responsive shell.
+3.4 css/app.css: components (buttons, cards, badges, alerts, modals, toasts,
+    tables, empty states, skeletons, dashboard, builder, analytics, settings).
+3.5 css/home.css, css/auth.css, css/game.css: page-specific styling, including
+    the animated homepage, auth panels, lobby, question screen and results.
+3.6 Responsive rules cover desktop, laptop, tablet and mobile.
+3.7 Theme switcher supports light, dark and system; the choice persists and the
+    dark theme uses deep-purple surfaces.
+
+4. SHARED JAVASCRIPT LIBRARIES
+------------------------------
+4.1 js/lib/dom.js: selectors, element builder, escaping, formatting helpers.
+4.2 js/ui/icons.js: inline SVG icon set (no icon-font dependency).
+4.3 js/lib/theme.js: theme resolution and switching.
+4.4 js/lib/toast.js: accessible toast notifications.
+4.5 js/lib/modal.js: confirm/prompt dialogs with keyboard handling.
+4.6 js/lib/charts.js: dependency-free SVG charts.
+4.7 js/lib/confetti.js: celebration effect with reduced-motion support.
+4.8 js/lib/media.js: image validation, resizing/compression, avatar helper.
+4.9 js/lib/guard.js: auth guards and safe redirect handling.
+4.10 js/lib/page-utils.js: shared page helpers (alerts, password meter,
+     loading buttons, formatting, participant storage).
+4.11 js/ui/components.js and js/ui/shell.js: shared cards, quiz cards, header,
+     footer, auth menu, mobile menu, theme switcher, mode banner.
+
+5. LOCAL BACKEND AND AUTH
+-------------------------
+5.1 js/lib/store.js: versioned localStorage database, subscriptions,
+    BroadcastChannel events, seed-on-first-run, reset.
+5.2 js/lib/auth-local.js: signup, verification, sign-in, demo sign-in, sign-out,
+    password reset, password change, profile update, account deletion and a
+    development mail outbox. Passwords use PBKDF2-SHA256 with per-user salt.
+5.3 js/lib/api-local.js: the full local engine:
+      - Quiz list/search/filter/sort, detail, save, delete, publish, duplicate.
+      - Rooms with unique 6-character codes, lobby, readiness, teams, host
+        controls, pause/resume, auto-advance, reveal.
+      - Answer submission with server-side-style timing, grace window,
+        duplicate-answer protection, speed bonus and score updates.
+      - Results, per-question stats, leaderboards, team leaderboards.
+      - Analytics and activity feeds.
+      - Solo practice using the same room engine.
+5.4 js/lib/backend-local.js: backend facade used by the API layer.
+5.5 js/lib/api.js: unified API facade that selects local or Supabase mode.
+5.6 Demo account seeded: demo@mdlabs.quiz / Demo1234! (PBKDF2 hash stored in
+    js/data/seed.js).
+
+6. SEED CONTENT AND ASSETS
+--------------------------
+6.1 js/data/seed.js: 3 creators, 7 quizzes (6 published public + 1 private
+    draft), 38 questions covering MCQ, true/false, short answer and image
+    types, 3 editable templates and real activity records.
+6.2 Created 7 SVG quiz covers, 3 SVG avatars, 5 SVG question images, logo mark
+    and favicon under assets/. No external image dependencies.
+
+7. REAL QR CODES
+----------------
+7.1 Vendored the MIT-licensed qrcode-generator encoder at
+    js/vendor/qrcode.mjs with its licence file.
+7.2 Wrote js/lib/qr.js: module generation, crisp SVG rendering, canvas drawing,
+    PNG export, clipboard copy and invitation URL helpers.
+7.3 Wrote tests/qr.test.mjs, which generates codes for five payloads at four
+    error-correction levels and decodes them with the independent jsQR decoder.
+    Result: 20 passed, 0 failed. Room QR codes open join.html?code=... and the
+    join page auto-fills the code.
+
+8. PAGES
+--------
+8.1 index.html + js/pages/index.js
+    - Animated hero, real platform stats, featured quizzes from real records,
+      features, how-it-works, multiplayer section, category browser, footer join
+      form and a genuinely playable 5-question mini quiz with 15-second rounds,
+      local scoring and a result screen.
+    - [TESTED] Mini quiz completed end to end; score and result rendered.
+8.2 explore.html + explore.js
+    - Search, category filters with counts, sorting (popular, latest, A-Z,
+      most questions), pagination/load more, honest empty states.
+    - [TESTED] Loaded all 6 public quizzes with category counts.
+8.3 quiz.html + quiz.js
+    - Quiz detail, creator, question preview, solo practice, host action,
+      share/QR, owner actions.
+8.4 Authentication pages
+    - login.html, signup.html, forgot-password.html, reset-password.html,
+      verify-email.html with shared validation, password strength, show/hide
+      password, honest local verification/reset links.
+    - [TESTED] Demo sign-in, local unauthenticated verification and reset
+      states, reset form guard.
+8.5 dashboard.html + dashboard.js
+    - Real counts, quiz list, recent sessions, templates, quick actions,
+      activity and profile summary.
+    - [TESTED] Loaded with real demo data; no console errors.
+8.6 builder.html + builder.js
+    - Create/edit quiz metadata and cover, four question types, options and
+      correct answers, accepted answers, images, per-question time/points,
+      reorder, delete, validation, drafts and publish.
+8.7 join.html + join.js
+    - Code entry with auto-fill from ?code=, preview, name entry, error states,
+      host protection, participant token storage, QR-friendly mobile flow.
+8.8 host.html + host.js
+    - Lobby roster, QR code, invite URL, copy, PNG download, team settings,
+      game start, question control, pause/resume, reveal/advance, end game,
+      live answered counts and leaderboard.
+8.9 play.html + play.js
+    - Lobby, ready state, team choice, question display for all four types,
+      timer from server state, answer locking, reveal, leaderboard, pause/end
+      handling, reconnection and solo advance.
+8.10 results.html + results.js
+    - Podium, full leaderboard, team board, six summary metrics, per-question
+      statistics, CSV export and participant highlighting.
+8.11 analytics.html + analytics.js
+    - Overall creator analytics and per-quiz question analytics, all computed
+      from real sessions/answers, with honest empty states.
+8.12 profile.html + profile.js
+    - Public profile, own email only for the signed-in user, stats, published
+      quizzes, copyable profile link.
+8.13 settings.html + settings.js
+    - Tabs: Profile, Appearance, Security, Data & account.
+    - Avatar upload, profile save, theme choice, password change, JSON export,
+      local storage usage, reset local data and account deletion.
+8.14 setup.html + setup.js
+    - Honest local/Supabase status, masked public config, copyable commands and
+      env snippet, five setup steps, real connection test (disabled in local
+      mode), Edge Function notes.
+8.15 404.html
+    - Static, self-contained not-found page with working recovery links.
+
+9. BUGS FOUND AND FIXED DURING TESTING
+-------------------------------------
+9.1 Seed builder was called with the wrong empty-database argument; corrected
+    so first-run data always seeds.
+9.2 Play lobby showed stale content after joining; refresh and phase handling
+    corrected.
+9.3 Several missing icon names caused blank spots; icon set completed.
+9.4 Per-question analytics aggregation now groups by question_id across
+    sessions instead of assuming one session.
+9.5 Theme switcher icon selector bug fixed.
+9.6 404.html used root-absolute asset paths; changed to relative paths so the
+    page also works when the app is hosted in a subfolder.
+9.7 Explore page pluralisation produced "quizs"; fixed to "quizzes".
+9.8 Supabase verification/reset pages now handle session-based redirect links
+    (no ?token=) in addition to explicit tokens.
+9.9 Supabase game functions hardened: profile reads guard against NOT FOUND,
+    room settings are normalised, participants are never directly readable
+    (rejoin tokens stay private), and missing declarations were added.
+9.10 Lost-update race in local multiplayer. Two participant tabs answering at
+     the same instant could read the same localStorage snapshot, so one answer
+     overwrote the other. updateDb in js/lib/store.js is now asynchronous and
+     serialises every read-modify-write with the Web Locks API
+     (navigator.locks.request('mdlabs:db:lock')). All call sites in
+     api-local.js and auth-local.js await it, and getRoomStateAfterTick is
+     async. Re-tested with two simultaneous answers: both were stored and
+     scored exactly once.
+9.11 Mobile header overflow when signed out: "Sign in" plus "Get started" did
+     not fit beside the menu button at phone widths. The header signup button
+     is now hidden at 760px and below; the same action stays in the mobile menu.
+9.12 Single-column mobile grids used 1fr, which lets a long child force the
+     track wider than the viewport. Every responsive rule now uses
+     minmax(0, 1fr). Verified across all pages at 360px and 390px.
+
+10. SUPABASE IMPLEMENTATION
+---------------------------
+10.1 supabase/migrations/20260101000000_init.sql
+     - Helpers, profiles and auth triggers, quizzes, questions, templates,
+       rooms, teams, participants, sessions, session_questions, answers,
+       results, activity, indexes and row-level security.
+10.2 supabase/migrations/20260101000100_api.sql
+     - Quiz CRUD and listing, public stats, profile, dashboard, analytics,
+       activity, templates and grants.
+10.3 supabase/migrations/20260101000200_game.sql
+     - Authoritative live engine: room codes, teams, question snapshots,
+       opening/closing questions, timing with grace window, speed scoring,
+       duplicate and late answer handling, sanitised room state, host-only
+       controls, pause/resume, auto-advance, finalisation, solo practice,
+       results and housekeeping. Correct answers and points never leave the
+       server before reveal.
+10.4 supabase/migrations/20260101000300_seed.sql
+     - Three public starter templates only. No fake user accounts or fake
+       sessions in Supabase mode.
+10.5 supabase/migrations/20260101000400_storage_realtime.sql
+     - quiz-assets and avatars buckets, public read, owner-only writes, and the
+       rooms realtime publication.
+10.6 supabase/functions/delete-account/index.ts
+     - Service-role account deletion with uploaded-file cleanup.
+10.7 supabase/functions/maintain-rooms/index.ts
+     - Scheduled cleanup of abandoned rooms and finalisation of sessions.
+10.8 js/lib/backend-supabase.js
+     - Auth, RPC-backed quiz/profile/analytics/activity/template/room/solo/
+       results calls, Realtime rooms subscription, Storage uploads, Edge
+       Function invocation and friendly error-code mapping.
+10.9 Vendored the Supabase SDK at js/vendor/supabase.mjs (no CDN dependency).
+10.10 supabase/migrations/20260101000500_relational_layer.sql (additive)
+      - Added quiz_options, quiz_attempts, room_participants, live_sessions,
+        team_members and notifications as trigger-maintained projections of the
+        canonical records. Backfills existing data.
+      - Added quiz_owner_id / quiz_owner_id_for_question / room_is_public /
+        can_read_room helpers, notification RPCs, explicit policies for every
+        original table, and tightened rooms/teams visibility.
+      - Fixed the sessions.mode CHECK to allow 'solo' (start_solo() already
+        inserted that value).
+10.11 Notifications facade
+      - js/lib/api.js exposes api.notifications in both modes.
+      - js/lib/backend-supabase.js maps list/unreadCount/markRead/markAllRead to
+        the four new RPCs through the shared Supabase client.
+      - js/lib/api-local.js mirrors the same shape and is_read behaviour over
+        the local activity store; new activity records start unread.
+
+11. AUTOMATED TESTS
+-------------------
+11.1 tests/syntax-check.mjs
+     - Parses every JS module with node --check.
+     - Verifies every relative import resolves.
+     - Verifies every local HTML src/href and CSS url() asset exists.
+     - Verifies every page has an ES module entry script (except the static
+       404 page).
+     - Rejects leftover placeholder markers.
+11.2 tests/qr.test.mjs
+     - Generates and independently decodes 20 QR codes. Result: 20/20 passed.
+     - Uses the jsQR decoder vendored at tests/vendor/jsqr.cjs (Apache-2.0,
+       licence included), so no install step is required. It is not loaded by
+       the app.
+11.3 tests/unit.test.mjs
+     - Seed integrity (7 quizzes, 38 questions, 3 templates, unique ids,
+       question rules, images, categories, demo hash shape).
+     - Config and invitation URL behaviour.
+     - QR determinism, invitation payload, empty-payload rejection, SVG
+       escaping.
+     - Formatting, password-score and status helpers.
+     - Result: 494 checks passed, 0 failed.
+11.4 `npm test` runs all three suites in sequence. Final full run after the
+     concurrency, CSS, relational-layer and documentation changes:
+       - 49 JS modules, 19 HTML pages and 7 stylesheets checked;
+         no unresolved imports, missing assets or leftover placeholders.
+       - QR: 20 passed, 0 failed.
+       - Unit: 494 passed, 0 failed. Config checks are mode-agnostic so the
+         suite passes whether or not public Supabase config was generated.
+
+12. BROWSER VERIFICATION
+------------------------
+12.1 Served the app locally and drove it in the in-app Chromium browser.
+12.2 Verified no unexpected console errors on: homepage, explore, quiz,
+     dashboard, builder, join, host, play, results, analytics, profile,
+     settings, setup, auth pages and 404. The only logged 404 is the intentional
+     navigation to a missing path, which renders the 404 page.
+12.3 Verified the homepage mini quiz start, answer, feedback, next and final
+     score screens (example run: 150/750).
+12.4 Verified theme switching changes both the document theme and the stored
+     preference.
+12.5 Verified demo sign-in reaches the dashboard with real counts and quizzes.
+12.6 Verified host room creation with a live QR code, room code and invite URL.
+     A second tab joined with the auto-filled code, then played through the
+     lobby, timed question, answer lock and reveal.
+12.7 Completed a full single-player game to results (room DFBWAT): correct
+     answer scored 591 speed-bonus points, host summary rendered, results showed
+     podium, six-question breakdown and a real CSV blob download.
+12.8 Verified a two-participant team game after the concurrency fix (room
+     JYQYV5): Ace on Blue Bolts and Bolt on Teal Titans both answered question 1
+     at almost the same moment. Both answers were stored (2 of 2 answered),
+     scored exactly once (Ace 990, Bolt 0), team scores rendered, and both
+     participants reached results with the correct viewer highlighted.
+12.9 Verified automatic phase progression (question -> reveal -> next question)
+     with auto-advance and a 6-second reveal, plus manual next, close, pause,
+     resume and end-game controls.
+12.10 Final page smoke pass: setup status, copyable commands (clipboard write
+      captured), settings Profile/Appearance/Security/Data tabs, own-profile
+      email visibility, analytics empty state, and the 404 recovery links.
+12.11 Responsive verification used same-origin iframes at 360px, 390px and
+      768px and compared document scroll width with viewport width. No page had
+      horizontal overflow after the 9.11 and 9.12 fixes. Pages covered: home,
+      explore, login, signup, dashboard, builder, host, join, play, results,
+      analytics, profile, settings, setup, 404 and quiz detail.
+
+13. DOCUMENTATION AND DELIVERY
+------------------------------
+13.1 README.md: overview, quick start, demo account, modes, structure, feature
+     map, scripts and limitations.
+13.2 docs/TESTING.md: automated commands and results, the browser checklist
+     with what was actually run, the concurrency regression and its fix, the
+     responsive method and results, six-migration PGlite validation, the
+     relational-layer trigger smoke test, and an explicit list of Supabase
+     checks that were not run here.
+13.3 docs/SUPABASE-SETUP.md: project creation, .env -> env:write flow, applying
+     all six migrations in order, deploying and scheduling the Edge Functions,
+     auth redirect URLs, Storage buckets, Realtime publication, a verification
+     checklist, a production checklist and troubleshooting.
+13.4 docs/DATABASE.md: architecture, canonical-to-projection map, migration
+     order, trigger sync behaviour, access helpers, the full RLS matrix and
+     notification RPC/browser facade details.
+13.5 BUILD-LOG.txt: this file.
+13.6 Final delivery: one ZIP archive of the complete project, created outside
+     the project folder so it cannot include itself. Excluded from the archive:
+     tests/.tmp (test-only node_modules), node_modules, .env, temporary test
+     harnesses, and any existing ZIP files.
+
+     Archive: MD-LABS-QUIZ.zip
+     Contents: all 19 HTML pages, css/, js/ (including vendored QR encoder and
+     Supabase SDK), assets/, supabase/ (6 migrations + 2 Edge Functions +
+     shared code), scripts/, tests/ (three suites, vendored jsQR decoder and
+     licence files), docs/ (including DATABASE.md), README.md, BUILD-LOG.txt,
+      .env.example, .gitignore,
+     package.json and server.mjs. The refreshed archive contains 114 files
+      (115 ZIP entries including one directory entry). Re-extracted to a clean
+      folder and `npm test` passed there too (49 modules / 20 QR / 494 unit
+      checks). See section 18 for the redesign pass and final verification.
+
+14. HONEST LIMITATIONS
+----------------------
+14.1 Local Development Mode is same-browser only. Cross-device play requires
+     Supabase credentials.
+14.2 The SQL migrations were parsed statement-by-statement with
+     pg-query-emscripten and then applied successfully to an embedded PostgreSQL
+     (PGlite) with Supabase's auth and storage schemas stubbed: 6 migrations,
+     456 statements, 18 public tables, 3 templates and 2 storage buckets. Every
+     table has RLS plus four explicit command policies. A trigger/RPC smoke test
+     covered quiz_options sync and all notification RPCs.
+     They were NOT executed against a live Supabase cloud project (no project
+     credentials were available) and Docker was not installed, so the local
+     `supabase start` stack could not run. Apply the migrations and smoke-test
+     everything in docs/SUPABASE-SETUP.md section 10 before production use. The
+     app labels this honestly in Supabase mode setup.
+14.3 Supabase cross-device realtime therefore remains unverified here; the
+     local mode multiplayer engine was verified across browser tabs.
+14.4 The vendored QR encoder is MIT-licensed qrcode-generator and was verified
+     with an independent decoder. The Supabase SDK is vendored so the app has
+     no runtime CDN dependency.
+14.5 No claims are made about tests that were not run. No testimonials are
+     shown because there are no genuine customer testimonials.
+
+15. REPRODUCING THE DELIVERY
+----------------------------
+15.1 Unzip MD-LABS-QUIZ.zip.
+15.2 Run `npm run dev` in the extracted folder.
+15.3 Open http://127.0.0.1:5173.
+15.4 Sign in with demo@mdlabs.quiz / Demo1234! or use the demo button.
+15.5 Run `npm test` for the static, QR and unit suites. Everything the suites
+     need is inside the archive; there is no install step.
+15.6 For cross-device play, follow docs/SUPABASE-SETUP.md.
+
+16. SUPABASE CLI PREPARATION (LOCAL, NOT DEPLOYED)
+--------------------------------------------------
+16.1 Ran `npx supabase@latest init` (CLI 3.1.0), producing the committed
+     supabase/config.toml. No cloud project was created, linked or pushed and no
+     website was deployed.
+16.2 config.toml is configured for this app:
+     - site_url = http://127.0.0.1:5173
+     - auth redirects for 127.0.0.1 and localhost verify-email/reset-password
+     - email confirmations enabled
+     - storage file_size_limit = 2MiB (matches the browser limit)
+     - db.seed disabled (templates are seeded by migration 00300)
+     - functions.delete-account verify_jwt = true
+     - functions.maintain-rooms verify_jwt = false (it authorises its own calls)
+16.3 The TOML parses (checked with smol-toml), and all 456 SQL statements across
+     the six migrations parse with pg-query-emscripten.
+16.4 All six migrations applied successfully to PGlite (embedded PostgreSQL)
+     with auth/storage stubs. Result: 18 public tables, RLS + 4 command
+     policies per table, 3 templates, 0 quizzes, 2 storage buckets.
+16.5 Hardened maintain-rooms so a public call cannot close live rooms: with JWT
+     verification off, the function now requires either
+     `x-mdlabs-cron-secret: <MAINTAIN_ROOMS_SECRET>` or the service-role bearer
+     token, and returns 401 otherwise.
+16.6 Still blocked without the user's Supabase account: `supabase login`,
+     project creation/linking, `db push`, function deployment, hosted auth
+     redirects, SMTP, and live RLS/RPC/Realtime/cross-device smoke tests.
+16.7 Added npm helpers: supabase:login, supabase:link, supabase:push,
+     supabase:functions, supabase:start, supabase:stop.
+
+17. RELATIONAL LAYER FINALISATION
+--------------------------------
+17.1 Kept the first five migrations untouched and added
+     supabase/migrations/20260101000500_relational_layer.sql so existing
+     projects can apply the change without rewriting shipped RPC contracts.
+17.2 Added six trigger-maintained projections: quiz_options (bidirectional
+     owner-editable mirror of questions.options/correct_option_ids),
+     quiz_attempts, room_participants, live_sessions, team_members and
+     notifications. Existing rows are backfilled by the same migration.
+17.3 Added helpers room_is_public, can_read_room, quiz_owner_id and
+     quiz_owner_id_for_question. Tightened direct reads on rooms and teams so
+     private/solo room data is not public.
+17.4 Added list_notifications, unread_notification_count,
+     mark_notification_read and mark_all_notifications_read RPCs, plus the
+     api.notifications facade in both backend adapters and local parity in
+     js/lib/api-local.js.
+17.5 Fixed the sessions.mode CHECK to include 'solo', which start_solo() has
+     always inserted.
+17.6 Re-validated all six migrations: 456 statements parsed, all six applied to
+     PGlite, 18 tables with RLS and 4 command policies each. Functional smoke
+     test confirmed option forward/reverse sync, notification mirroring and all
+     four notification RPCs.
+17.7 Re-ran npm test: 49 JS modules, 19 HTML pages, 7 stylesheets; QR 20/20;
+     unit checks 494/494. Config unit checks are now mode-agnostic because
+     public Supabase config is present in this workspace.
+17.8 Created docs/DATABASE.md and updated README.md, docs/SUPABASE-SETUP.md and
+     docs/TESTING.md.
+17.9 No cloud project, Edge Function deployment or website deployment was
+     performed. User-side commands remain: npx supabase db push, deploy both
+     functions, set MAINTAIN_ROOMS_SECRET, configure auth URLs and SMTP, then
+     run the section 10 checklist.
+
+18. VISUAL REDESIGN AND FINAL VERIFICATION
+------------------------------------------
+18.1 Reused all 19 existing HTML pages and routes. The redesign was applied
+     through the seven existing stylesheets, without introducing a framework or
+     changing the database schema, migrations, Supabase adapters or business
+     logic.
+18.2 Rewrote css/tokens.css as a purple-led MD LABS design system with semantic
+     tokens, answer-card accents, dark theme and reduced-motion rules. Legacy
+     ramp names remain as aliases for compatibility.
+18.3 Refreshed shared layout, buttons, forms, cards, badges, progress, modals,
+     toasts, dashboard, builder, analytics, settings, auth, landing, lobby,
+     live question, reveal, leaderboard, results and podium surfaces. Removed
+     heavy backdrop blur and most large gradients; added soft shadows, rounded
+     cards, stronger hierarchy and subtle original decorations.
+18.4 Recoloured the 17 existing SVG assets and rewrote favicon.svg and
+     logo-mark.svg as original solid purple/yellow MD LABS marks. Kept the
+     existing Inter, Sora and JetBrains Mono font links.
+18.5 Updated answer card and host stage colours in js/pages/play.js,
+     js/pages/host.js and avatar colours in js/lib/dom.js to use CSS variables
+     and the new palette. Fixed stale builder question-list type/timer/points
+     labels and 390px grid tracks in css/app.css.
+18.6 Browser verification: all 19 pages loaded in local mode with no console
+     errors and no page-level horizontal overflow at 800px. A 390px harness
+     found and fixed dashboard and setup overflow; the final 390px sweep had no
+     document overflow on any page, including unauthenticated auth pages.
+18.7 Functional verification in local mode: signup and verification redirect;
+     quiz builder CRUD for MCQ, true/false, short answer and image questions
+     with publish and edit updates; quiz detail preview; solo practice through
+     all four types with 3,488 points and 75% accuracy; individual multiplayer
+     room FXCRWH with lobby, QR, code join, answer sync, reveal, leaderboard and
+     results; team battle room 8KU45Y with 3 teams and team standings; mobile
+     live room HL5G8B with 313px single-column answer cards.
+18.8 Re-ran `npm test` after the final fixes: 49 JS modules, 19 HTML pages,
+     7 stylesheets; QR 20/20; unit 494/494. Regenerated MD-LABS-QUIZ.zip,
+     confirmed it excludes node_modules, .env.local, supabase/.temp,
+     tests/.tmp and temporary harnesses, extracted it to a clean folder and
+     re-ran `npm test` there with the same results.
+18.9 Restored js/config.generated.js to Supabase mode from .env.local and ran a
+     final browser smoke check on index.html: "Supabase connected" visible,
+     no console errors and no failed or 4xx network requests.
+18.10 No deployment was performed. Hosted auth redirects, SMTP, live migrations,
+      RLS/RPC/Realtime under real JWT roles, Edge Function deployment,
+      MAINTAIN_ROOMS_SECRET and cross-device hosted play remain user-side
+      steps documented in docs/SUPABASE-SETUP.md.
+

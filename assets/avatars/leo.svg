@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Leo Martins avatar">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6c4cf1"/><stop offset="1" stop-color="#1fa85c"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="100" fill="url(#bg)"/>
+  <circle cx="158" cy="52" r="28" fill="#ffc857"/>
+  <path d="M44 194c4-42 28-64 56-64s52 22 56 64" fill="#f5f2ff"/>
+  <circle cx="100" cy="86" r="37" fill="#f1c9a5"/>
+  <path d="M63 82c-2-28 16-44 37-44 20 0 38 16 37 44-6-12-18-20-37-20s-31 8-37 20Z" fill="#3f2a1d"/>
+  <path d="M66 104c4 22 16 34 34 34s30-12 34-34c-8 12-20 16-34 16s-26-4-34-16Z" fill="#3f2a1d" opacity=".9"/>
+  <circle cx="86" cy="88" r="3.6" fill="#2b1b6e"/><circle cx="114" cy="88" r="3.6" fill="#2b1b6e"/>
+  <path d="M91 105c6 4 12 4 18 0" fill="none" stroke="#2b1b6e" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M56 152c14-10 30-14 44-14s30 4 44 14" fill="none" stroke="#6c4cf1" stroke-width="10" stroke-linecap="round"/>
+</svg>

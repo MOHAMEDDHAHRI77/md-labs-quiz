@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in — MD LABS QUIZ</title>
+  <meta name="description" content="Sign in to MD LABS QUIZ to build quizzes, host live rooms and review your analytics." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <script>
+    try {
+      var pref = localStorage.getItem('mdlabs:theme') || 'system';
+      var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" class="auth-main">
+    <div class="container auth-shell">
+      <aside class="auth-aside">
+        <span class="eyebrow">Welcome back</span>
+        <h1>The room is waiting for its host.</h1>
+        <p>Sign in to open live rooms, manage your quiz library and see exactly how every round performed.</p>
+        <div class="auth-features">
+          <div class="auth-feature"><span class="auth-feature-icon" data-icon="qr"></span><div><strong>One scan to join</strong><span>Players land in the lobby from a phone camera.</span></div></div>
+          <div class="auth-feature"><span class="auth-feature-icon" data-icon="chart-line"></span><div><strong>Real analytics</strong><span>Accuracy, completion and score spread from real sessions.</span></div></div>
+          <div class="auth-feature"><span class="auth-feature-icon" data-icon="shield"></span><div><strong>Server-side rules</strong><span>Timers and scoring stay out of the player's browser.</span></div></div>
+        </div>
+        <div class="auth-demo-box" data-local-only>
+          <strong><span data-icon="sparkles" data-icon-size="13"></span> Demo account</strong>
+          <code>demo@mdlabs.quiz</code>
+          <code>Demo1234!</code>
+        </div>
+      </aside>
+
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <h2>Sign in</h2>
+          <p>Use the email and password you registered with.</p>
+        </div>
+        <div id="login-alert"></div>
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="field">
+            <label class="field-label" for="login-email">Email address</label>
+            <input class="input" id="login-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="login-password">Password</label>
+            <div class="password-field">
+              <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Your password" />
+              <button class="password-toggle" type="button" data-toggle-password aria-label="Show password" data-icon="eye"></button>
+            </div>
+          </div>
+          <div class="auth-row">
+            <label class="switch"><input type="checkbox" id="login-remember" checked /><span class="switch-track"></span><span class="switch-label">Keep me signed in</span></label>
+            <a href="forgot-password.html">Forgot password?</a>
+          </div>
+          <button class="btn btn-primary auth-submit" type="submit" id="login-submit">Sign in</button>
+          <button class="btn btn-outline btn-block" type="button" id="demo-login" data-local-only>Try the demo account</button>
+        </form>
+        <div class="auth-divider divider-text">or</div>
+        <p class="auth-alt">New to MD LABS QUIZ? <a href="signup.html">Create a free account</a></p>
+        <p class="auth-footnote">By signing in you agree to keep the room friendly. Local development mode stores everything in this browser only.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="js/pages/login.js"></script>
+</body>
+</html>

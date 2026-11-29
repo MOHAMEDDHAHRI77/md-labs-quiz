@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="JavaScript fundamentals cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4930c8"/><stop offset=".6" stop-color="#6c4cf1"/><stop offset="1" stop-color="#3988f7"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#d9cdff" opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="400" fill="url(#dots)"/>
+  <rect x="380" y="64" width="212" height="272" rx="20" fill="#171831" opacity=".92"/>
+  <rect x="380" y="64" width="212" height="40" rx="20" fill="#221d47"/>
+  <g fill="#ff919a"><circle cx="404" cy="84" r="5"/><circle cx="422" cy="84" r="5" fill="#ffc857"/><circle cx="440" cy="84" r="5" fill="#57d98a"/></g>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="400" y="140" fill="#bda9ff">const</text><text x="448" y="140" fill="#ffc857">quiz</text><text x="486" y="140" fill="#f5f2ff">= {</text>
+    <text x="412" y="166" fill="#8ee0b1">rounds</text><text x="470" y="166" fill="#f5f2ff">:</text><text x="484" y="166" fill="#ffc9cd">6</text><text x="496" y="166" fill="#f5f2ff">,</text>
+    <text x="412" y="192" fill="#8ee0b1">live</text><text x="452" y="192" fill="#f5f2ff">:</text><text x="466" y="192" fill="#ffc9cd">true</text><text x="500" y="192" fill="#f5f2ff">,</text>
+    <text x="412" y="218" fill="#8ee0b1">mode</text><text x="458" y="218" fill="#f5f2ff">:</text><text x="472" y="218" fill="#ffd980">"team"</text>
+    <text x="400" y="244" fill="#f5f2ff">};</text>
+    <text x="400" y="286" fill="#70718d">// ready to play?</text>
+    <text x="400" y="308" fill="#8ee0b1">quiz</text><text x="436" y="308" fill="#f5f2ff">.</text><text x="444" y="308" fill="#ffc857">start</text><text x="484" y="308" fill="#f5f2ff">();</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="56" y="80" fill="#d9cdff" font-size="14" font-weight="700" letter-spacing="5">TECHNOLOGY</text>
+    <text x="56" y="132" fill="#ffffff" font-size="40" font-weight="800">JavaScript</text>
+    <text x="56" y="178" fill="#ffc857" font-size="40" font-weight="800">Fundamentals</text>
+    <text x="56" y="220" fill="#ece6ff" font-size="15" font-weight="600">Six quick rounds for sharper front-end instincts</text>
+    <g transform="translate(56 262)">
+      <rect width="118" height="34" rx="17" fill="#ffc857"/>
+      <text x="59" y="22" fill="#5a3d00" font-size="13" font-weight="800" text-anchor="middle">TEAM MODE</text>
+    </g>
+  </g>
+</svg>

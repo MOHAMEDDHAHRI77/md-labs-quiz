@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-label="Triangle with three unknown interior angles">
+  <rect width="800" height="460" fill="#f5f2ff"/>
+  <g stroke="#d9cdff" stroke-width="1.2">
+    <path d="M0 46h800M0 92h800M0 138h800M0 184h800M0 230h800M0 276h800M0 322h800M0 368h800M0 414h800"/>
+    <path d="M46 0v460M92 0v460M138 0v460M184 0v460M230 0v460M276 0v460M322 0v460M368 0v460M414 0v460M460 0v460M506 0v460M552 0v460M598 0v460M644 0v460M690 0v460M736 0v460"/>
+  </g>
+  <path d="M400 94 622 366H178Z" fill="#6c4cf1" fill-opacity=".12" stroke="#6c4cf1" stroke-width="7" stroke-linejoin="round"/>
+  <g fill="#ffb43d">
+    <circle cx="400" cy="94" r="10"/><circle cx="622" cy="366" r="10"/><circle cx="178" cy="366" r="10"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-weight="800">
+    <text x="400" y="132" text-anchor="middle" font-size="30" fill="#5a38de">a</text>
+    <text x="588" y="352" text-anchor="middle" font-size="30" fill="#5a38de">b</text>
+    <text x="212" y="352" text-anchor="middle" font-size="30" fill="#5a38de">c</text>
+    <text x="400" y="430" text-anchor="middle" font-size="15" fill="#62647f">a + b + c = ?</text>
+    <text x="40" y="52" font-size="14" fill="#62647f" letter-spacing="2">GEOMETRY · MD LABS</text>
+  </g>
+</svg>

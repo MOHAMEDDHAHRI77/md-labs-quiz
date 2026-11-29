@@ -1,0 +1,226 @@
+/* ============================================================
+   MD LABS QUIZ — design tokens
+   Original identity: purple + electric blue + sunny yellow
+   Legacy ramp names are preserved as aliases so existing
+   components inherit the new palette without markup changes.
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  /* Primary purple ramp (legacy --blue-* names map here) */
+  --purple-50: #f5f2ff;
+  --purple-100: #ece6ff;
+  --purple-200: #d9cdff;
+  --purple-300: #bda9ff;
+  --purple-400: #9277f7;
+  --purple-500: #6c4cf1;
+  --purple-600: #5a38de;
+  --purple-700: #4930c8;
+  --purple-800: #3a259f;
+  --purple-900: #2b1b6e;
+
+  /* Electric blue accent */
+  --sky-50: #eef6ff;
+  --sky-100: #dcecff;
+  --sky-200: #bcd9ff;
+  --sky-300: #8fbcff;
+  --sky-400: #5ba1fa;
+  --sky-500: #3988f7;
+  --sky-600: #2e73d6;
+  --sky-700: #235bb0;
+
+  /* Success green */
+  --green-100: #e4f8ec;
+  --green-200: #c6efd7;
+  --green-300: #8ee0b1;
+  --green-400: #28c76f;
+  --green-500: #1fa85c;
+  --green-600: #178a4a;
+
+  /* Sunny yellow */
+  --amber-100: #fff4d6;
+  --amber-200: #ffe8ab;
+  --amber-300: #ffd980;
+  --amber-400: #ffc857;
+  --amber-500: #e5a82e;
+  --amber-600: #c78700;
+
+  /* Error coral */
+  --coral-100: #ffe2e4;
+  --coral-200: #ffc9cd;
+  --coral-300: #ff919a;
+  --coral-400: #ff5b68;
+  --coral-500: #e84858;
+  --coral-600: #d93a48;
+
+  /* Neutral ink */
+  --ink-900: #20213a;
+  --ink-700: #4c4d68;
+  --ink-500: #70718d;
+  --ink-300: #a5a6bb;
+  --navy: #2b1b6e;
+
+  /* Legacy aliases — intentionally point at the new ramps */
+  --blue-50: var(--purple-50);
+  --blue-100: var(--purple-100);
+  --blue-200: var(--purple-200);
+  --blue-300: var(--purple-300);
+  --blue-400: var(--purple-400);
+  --blue-500: var(--purple-500);
+  --blue-600: var(--purple-600);
+  --blue-700: var(--purple-700);
+  --blue-800: var(--purple-800);
+  --blue-900: var(--purple-900);
+  --yellow-100: var(--amber-100);
+  --yellow-200: var(--amber-200);
+  --yellow-300: var(--amber-300);
+  --yellow-400: var(--amber-400);
+  --yellow-500: var(--amber-500);
+  --teal-100: var(--green-100);
+  --teal-300: var(--green-300);
+  --teal-400: var(--green-400);
+  --teal-500: var(--green-500);
+  --teal-600: var(--green-600);
+  --orange-100: var(--amber-100);
+  --orange-300: var(--amber-300);
+  --orange-400: var(--amber-400);
+  --orange-500: var(--amber-500);
+  --orange-600: var(--amber-600);
+  --rose-100: var(--coral-100);
+  --rose-500: var(--coral-500);
+  --rose-600: var(--coral-600);
+
+  /* Semantic — light theme */
+  --bg: #f7f7fc;
+  --bg-soft: #f1eeff;
+  --bg-deep: #e6deff;
+  --surface: #ffffff;
+  --surface-2: #f8f7fd;
+  --surface-3: #efecfa;
+  --surface-glass: rgba(255, 255, 255, 0.96);
+  --text: #20213a;
+  --text-strong: #171831;
+  --text-muted: #62647f;
+  --text-faint: #8b8da6;
+  --border: #e7e5f2;
+  --border-strong: #d6d2ea;
+  --primary: #6c4cf1;
+  --primary-hover: #5a38de;
+  --primary-soft: #f0edff;
+  --primary-contrast: #ffffff;
+  --accent: #ffc857;
+  --accent-ink: #5a3d00;
+  --success: #1fa85c;
+  --success-soft: #e4f8ec;
+  --warning: #c78700;
+  --warning-soft: #fff4d6;
+  --danger: #e84858;
+  --danger-soft: #ffe2e4;
+  --focus: #6c4cf1;
+
+  /* Answer card accents — bright fill with a readable ink */
+  --answer-1: #3988f7;
+  --answer-2: #ff5b68;
+  --answer-3: #ffc857;
+  --answer-4: #28c76f;
+  --answer-1-ink: #1f63c4;
+  --answer-2-ink: #d63243;
+  --answer-3-ink: #9a6a00;
+  --answer-4-ink: #178a4a;
+  --answer-1-contrast: #ffffff;
+  --answer-2-contrast: #ffffff;
+  --answer-3-contrast: #5a3d00;
+  --answer-4-contrast: #ffffff;
+
+  /* Typography */
+  --font-display: 'Sora', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* Shape + depth */
+  --radius-xs: 9px;
+  --radius-sm: 13px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 30px;
+  --radius-full: 999px;
+  --shadow-xs: 0 1px 2px rgba(32, 33, 58, 0.05);
+  --shadow-sm: 0 6px 18px -10px rgba(43, 27, 110, 0.2);
+  --shadow-md: 0 20px 42px -24px rgba(43, 27, 110, 0.32);
+  --shadow-lg: 0 34px 72px -34px rgba(43, 27, 110, 0.4);
+  --shadow-primary: 0 14px 28px -14px rgba(108, 76, 241, 0.58);
+  --shadow-yellow: 0 14px 28px -14px rgba(229, 168, 46, 0.5);
+  --ring: 0 0 0 4px rgba(108, 76, 241, 0.2);
+
+  --header-h: 76px;
+  --container: 1200px;
+  --container-wide: 1400px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition: 180ms var(--ease-out);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #14122b;
+  --bg-soft: #1a1736;
+  --bg-deep: #221d47;
+  --surface: #1d1a38;
+  --surface-2: #242048;
+  --surface-3: #2c2657;
+  --surface-glass: rgba(29, 26, 56, 0.96);
+  --text: #edeaff;
+  --text-strong: #ffffff;
+  --text-muted: #b8b3d6;
+  --text-faint: #8f89b3;
+  --border: #383263;
+  --border-strong: #4a4379;
+  --primary: #9277f7;
+  --primary-hover: #b09cff;
+  --primary-soft: #2b2457;
+  --primary-contrast: #14122b;
+  --accent: #ffd980;
+  --accent-ink: #3a2a00;
+  --success: #57d98a;
+  --success-soft: #173d2c;
+  --warning: #ffd980;
+  --warning-soft: #433313;
+  --danger: #ff7c86;
+  --danger-soft: #4a1f2b;
+  --focus: #b09cff;
+
+  --answer-1: #5ba1fa;
+  --answer-2: #ff7c86;
+  --answer-3: #ffd980;
+  --answer-4: #57d98a;
+  --answer-1-ink: #cfe4ff;
+  --answer-2-ink: #ffd2d6;
+  --answer-3-ink: #fff0c4;
+  --answer-4-ink: #c9f5da;
+  --answer-1-contrast: #14122b;
+  --answer-2-contrast: #14122b;
+  --answer-3-contrast: #3a2a00;
+  --answer-4-contrast: #14122b;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 6px 18px -10px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 20px 44px -24px rgba(0, 0, 0, 0.75);
+  --shadow-lg: 0 34px 74px -34px rgba(0, 0, 0, 0.85);
+  --shadow-primary: 0 16px 34px -16px rgba(146, 119, 247, 0.45);
+  --ring: 0 0 0 4px rgba(176, 156, 255, 0.26);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0ms linear;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}

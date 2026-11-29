@@ -1,0 +1,12 @@
+qrcode-generator
+Copyright (c) 2009 Kazuhiko Arase
+https://github.com/kazuhikoarase/qrcode-generator
+
+Licensed under the MIT License:
+http://www.opensource.org/licenses/mit-license.php
+
+Vendored as js/vendor/qrcode.mjs for offline QR generation. MD LABS QUIZ uses it
+only as the low-level encoder; rendering, invitations, validation and PNG export
+live in js/lib/qr.js.
+
+"The word 'QR Code' is a registered trademark of DENSO WAVE INCORPORATED."
