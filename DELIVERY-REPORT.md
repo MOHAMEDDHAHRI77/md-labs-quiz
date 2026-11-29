@@ -1,6 +1,6 @@
 # MD LABS QUIZ — Live Quiz Room delivery report
 
-**Status:** complete, packaged, not deployed.
+**Status:** frontend deployed to GitHub Pages; Supabase migration and Edge Function deployment pending access.
 
 The ZIP contains the full vanilla HTML / CSS / JavaScript ES-module application plus Supabase migrations and Edge Function sources. No React, Next.js, Vite, PHP, MySQL, or Tailwind code was introduced. Arabic quiz text and RTL layout remain in place.
 
@@ -11,6 +11,16 @@ The ZIP contains the full vanilla HTML / CSS / JavaScript ES-module application 
 - Only the public Supabase URL and publishable anon key are present in browser files. No service-role key is included.
 - The ZIP excludes `node_modules/`, `.env.local`, `supabase/.temp/`, `tests/.tmp/`, and temporary browser harnesses.
 - `.env.example`, `package.json`, `server.mjs`, docs, tests, migrations, and Edge Function sources are included.
+
+## Deployment
+
+- Repository: https://github.com/MOHAMEDDHAHRI77/md-labs-quiz
+- Live site: https://MOHAMEDDHAHRI77.github.io/md-labs-quiz/
+- GitHub Pages is enabled from `main` at `/`, with `.nojekyll` at the repo root.
+- `SITE_URL` was regenerated to the capitalized Pages URL, so QR invitations point to `https://MOHAMEDDHAHRI77.github.io/md-labs-quiz/join.html?code=...`.
+- The lowercase hostname returned 404 from this network; the capitalized hostname is canonical.
+- Static route checks for the root, `index.html`, `host.html`, `join.html`, `play.html`, `results.html`, `js/config.generated.js`, and `js/lib/qr.js` returned HTTP 200.
+- Supabase migrations and Edge Functions are not yet applied.
 
 ## Live Room files
 
@@ -102,16 +112,15 @@ All 19 existing route pages remain present: `404.html`, `analytics.html`, `build
 
 ## Remaining issues and user-side work
 
-1. No deployment was performed.
-2. `20260101000600_live_room.sql` has not been compiled, pushed, or applied to hosted Supabase. Live Postgres/PostgREST overload resolution, RLS, RPC behaviour under real JWT roles, and Realtime delivery remain unverified.
-3. Edge Functions `delete-account` and `maintain-rooms` are included but not deployed. `MAINTAIN_ROOMS_SECRET` and the cron header `x-mdlabs-cron-secret` are not configured.
-4. Hosted auth redirects, SMTP, and cross-device hosted multiplayer remain unverified in this workspace.
-5. A broad network-log sweep was not run after the final Live Room edits; only console errors and filtered network queries were checked. In the clean-extract browser pass, the current sandbox could not reach `supabase.co` (`ERR_TUNNEL_CONNECTION_FAILED`), so hosted RPC/auth paths were not retested there. An earlier Supabase-mode smoke check did pass with 0 failed/4xx requests.
-6. Local Development Mode is origin-scoped. An isolated `localhost` origin could not see a room created on `127.0.0.1`; this is expected for the browser-only engine, not a Supabase-mode limitation.
-7. The source photograph was not supplied. Circled answer choices could not be independently verified; seeded answer keys remain proposed and are gated behind the host review prompt.
-8. The workspace is not a Git repository, so all work is uncommitted on disk.
+1. The frontend is deployed, but `20260101000600_live_room.sql` has not been compiled, pushed, or applied to hosted Supabase. Live Postgres/PostgREST overload resolution, RLS, RPC behaviour under real JWT roles, and Realtime delivery remain unverified.
+2. Edge Functions `delete-account` and `maintain-rooms` are included but not deployed. `MAINTAIN_ROOMS_SECRET` and the cron header `x-mdlabs-cron-secret` are not configured.
+3. Hosted auth redirects, SMTP, and cross-device hosted multiplayer remain unverified in this workspace.
+4. A broad network-log sweep was not run after the final Live Room edits; only console errors and filtered network queries were checked. In the clean-extract browser pass, the current sandbox could not reach `supabase.co` (`ERR_TUNNEL_CONNECTION_FAILED`), so hosted RPC/auth paths were not retested there. An earlier Supabase-mode smoke check did pass with 0 failed/4xx requests.
+5. Local Development Mode is origin-scoped. An isolated `localhost` origin could not see a room created on `127.0.0.1`; this is expected for the browser-only engine, not a Supabase-mode limitation.
+6. The source photograph was not supplied. Circled answer choices could not be independently verified; seeded answer keys remain proposed and are gated behind the host review prompt.
+7. The lowercase Pages hostname returned 404 from this network; the capitalized hostname is the canonical link.
 
-## Before hosting
+## Backend setup still required
 
 Run the documented Supabase steps from the extracted package:
 
@@ -125,4 +134,4 @@ npm run supabase:functions
 npm test
 ```
 
-Set hosted redirect URLs, SMTP, `MAINTAIN_ROOMS_SECRET`, and the cron secret in the Supabase dashboard. Update `SITE_URL` in `.env.local` to the hosted domain and re-run `npm run env:write` before packaging for production. Verify the Arabic answer choices against the source sheet before starting a live room.
+Set hosted redirect URLs to the Pages URL above, configure SMTP, `MAINTAIN_ROOMS_SECRET`, and the cron secret in the Supabase dashboard. `SITE_URL` is already set to the hosted domain. Verify the Arabic answer choices against the source sheet before starting a live room.

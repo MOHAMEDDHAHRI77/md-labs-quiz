@@ -7,5 +7,5 @@
 export const GENERATED = {
   SUPABASE_URL: "https://zjqmaxgtvupnutgzmwom.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_Tuhj3d3MjUkit7Ej59GWrg_dofimF6M",
-  SITE_URL: "https://mohameddahhri77.github.io/md-labs-quiz"
+  SITE_URL: "https://MOHAMEDDHAHRI77.github.io/md-labs-quiz"
 };
